@@ -1,0 +1,9 @@
+/build/
+*.jar
+*.apk
+*.mpp
+*.keystore
+*.jks
+*.key
+*.pem
+.env
