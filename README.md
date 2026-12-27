@@ -21,7 +21,7 @@ Android-reported cutout bounds take priority. When Android supplies no bounds, t
 
 ## Compatibility and updates
 
-Morphe Desktop 2.8.0 validated the official 2.8.0 patches and this add-on together on YouTube 21.35.448 in both source orders. Manager installation and on-device testing are pending. The release bundle is unsigned. See the [release notes](https://github.com/JiggsNephron/morphe-fold-alignment/releases/tag/v1.0.0) for its SHA-256 digest.
+Morphe Desktop 2.8.0 validated the official 2.8.0 patches and this add-on together on YouTube 21.35.448 in both source orders. Remote installation through Morphe Manager and playback have been tested on a Galaxy Z Fold8 Ultra. Other devices still need testing. The release bundle is unsigned. See the [release notes](https://github.com/JiggsNephron/morphe-fold-alignment/releases/tag/v1.0.0) for its SHA-256 digest.
 
 Manager can check both remote sources for updates. Check both selections when repatching. This add-on depends on internal methods in the official patches. If an update breaks compatibility, disable the add-on and repatch with the official source. The two add-on preferences use separate local storage and are excluded from Morphe settings exports.
 
