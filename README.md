@@ -7,7 +7,7 @@
 [Add to Morphe Manager](https://morphe.software/add-source?github=JiggsNephron/morphe-fold-alignment)
 
 1. Keep **Morphe Patches** enabled. If you imported the local Fold Alignment Add-on, disable the local copy first.
-2. In **Sources → + → Remote**, paste `https://github.com/JiggsNephron/morphe-fold-alignment` and tap **Add**. Check for **Fold Alignment Add-on** version **1.0.0** with one YouTube patch.
+2. In **Sources → + → Remote**, paste `https://github.com/JiggsNephron/morphe-fold-alignment` and tap **Add**. Check for **Fold Alignment Add-on** version **1.0.1** with one YouTube patch.
 3. Enable **Expert mode** in Manager settings. Patch a supported original YouTube APK. In the official tab, keep your usual patches including **Fullscreen video scale**. In the add-on tab, select **Fold camera alignment**.
 4. Review the selections and patch. To update an existing installation, keep the same package and signing key. If Android reports a signature conflict, stop and check the signing key before proceeding.
 
@@ -21,7 +21,7 @@ Android-reported cutout bounds take priority. When Android supplies no bounds, t
 
 ## Compatibility and updates
 
-Morphe Desktop 2.8.0 validated the official 2.8.0 patches and this add-on together on YouTube 21.35.448 in both source orders. Remote installation through Morphe Manager and playback have been tested on a Galaxy Z Fold8 Ultra. Other devices still need testing. The release bundle is unsigned. See the [release notes](https://github.com/JiggsNephron/morphe-fold-alignment/releases/tag/v1.0.0) for its SHA-256 digest.
+Morphe Desktop 2.8.0 validated the official 2.8.0 patches and this add-on together on YouTube 21.35.448 in both source orders. Version 1.0.0 was tested through Morphe Manager on a Galaxy Z Fold8 Ultra. Version 1.0.1 still needs device testing. The release bundle is unsigned. See the [release notes](https://github.com/JiggsNephron/morphe-fold-alignment/releases/tag/v1.0.1) for its SHA-256 digest.
 
 Manager can check both remote sources for updates. Check both selections when repatching. This add-on depends on internal methods in the official patches. If an update breaks compatibility, disable the add-on and repatch with the official source. The two add-on preferences use separate local storage and are excluded from Morphe settings exports.
 
@@ -35,8 +35,10 @@ Use PowerShell 7.4+, JDK 21 on PATH, Android SDK platform 37.0 and build tools 3
 ./build.ps1 -Sdk $env:ANDROID_HOME -DesktopJar ./morphe-desktop-2.8.0-all.jar
 ```
 
-The bundle is written to `build/Fold-Alignment-1.0.0.mpp`. Utils.java provides a compile-only signature. The runtime extension has its own namespace.
+The bundle is written to `build/Fold-Alignment-1.0.1.mpp`. Utils.java and FullscreenVideoScalePatch.java provide compile-only signatures. The runtime extension has its own namespace.
 
 ## Credits and license
+
+Version 1.0.1 adapts [LisoUseInAIKyrios’s alignment fixes](https://github.com/MorpheApp/morphe-patches/pull/7165/commits/ceafb7fca3240f7b42a92e352356874c19a07310) and tests to this add-on. Manual calibration is ignored in split screen and picture-in-picture. Android window insets determine the reported camera bounds.
 
 CutoutAlignment and FullscreenCutouts are adapted from [PR #7165](https://github.com/MorpheApp/morphe-patches/pull/7165). Thanks to [Cistoran](https://github.com/Cistoran) for the Galaxy Z Fold8 Ultra measurements in [PR #2332](https://github.com/MorpheApp/morphe-patches/pull/2332). See [LICENSE](LICENSE) and [NOTICE](NOTICE).

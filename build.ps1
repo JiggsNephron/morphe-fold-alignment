@@ -21,7 +21,7 @@ Push-Location $PSScriptRoot
 try {
 foreach ($folder in 'patch','ext','res','stubs') { New-Item -Type Directory -Force "$b/$folder" | Out-Null }
 java -cp $cp org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect '-Xmetadata-version=2.2.0' -jvm-target 17 -classpath $cli -d "$b/patch" FoldPatch.kt
-javac --release 17 -cp $android -d "$b/stubs" Utils.java
+javac --release 17 -cp $android -d "$b/stubs" Utils.java FullscreenVideoScalePatch.java
 javac --release 17 -cp "$android;$b/stubs" -d "$b/ext" Alignment.java CutoutAlignment.java FullscreenCutouts.java
 jar cf "$b/extension.jar" -C "$b/ext" .
 jar cf "$b/patch.jar" -C "$b/patch" .
@@ -35,7 +35,7 @@ jar xf "$b/runtime.zip" classes.dex
 Move-Item classes.dex fold-alignment.mpe -Force
 jar xf "$b/bundle.zip" classes.dex
 Pop-Location
-jar cfm "$work/Fold-Alignment-1.0.0.mpp" MANIFEST.MF -C "$b/patch" . -C "$b/res" . LICENSE NOTICE
+jar cfm "$work/Fold-Alignment-1.0.1.mpp" MANIFEST.MF -C "$b/patch" . -C "$b/res" . LICENSE NOTICE
 } finally {
     Pop-Location
 }

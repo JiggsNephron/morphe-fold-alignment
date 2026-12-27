@@ -5,14 +5,11 @@ import android.content.SharedPreferences;
 import android.graphics.Rect;
 import android.preference.*;
 import android.text.InputType;
-import android.view.Display;
 import android.view.View;
-import android.os.Build;
 import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
 public final class Alignment {
-    private static final FullscreenCutouts cutouts = new FullscreenCutouts();
     private static final int[] location = new int[2];
     private static SharedPreferences prefs;
     private static final String ENABLE = "fold_auto";
@@ -34,12 +31,12 @@ public final class Alignment {
         toggle.setPersistent(false);
         toggle.setKey(ENABLE);
         toggle.setTitle("Fullscreen camera avoidance");
-        toggle.setSummary("Automatically move centered videos clear of the camera. Use Default scale and Center alignment.");
+        toggle.setSummary("Avoid the camera with Default scale and Center alignment.");
         toggle.setChecked(store.getBoolean(ENABLE, true));
         EditTextPreference offset = new EditTextPreference(c);
         offset.setPersistent(false);
         offset.setKey(OFFSET);
-        offset.setTitle("Optional 16:9 offset (0 = Automatic)");
+        offset.setTitle("Optional 16:9 offset");
         offset.setDialogTitle(offset.getTitle());
         offset.setDialogMessage("Leave at 0 on the Fold8 Ultra. If Android reports no camera, enter the shift in pixels for a 16:9 video. Negative values reverse direction.");
         offset.getEditText().setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
@@ -75,36 +72,39 @@ public final class Alignment {
         return preferences().getBoolean(ENABLE, true) ? null : original;
     }
 
-    public static float adjust(View view, Rect bounds, float ar, float scale, float original) {
-        if (original != 0 || !preferences().getBoolean(ENABLE, true) || !(ar > 0) || !(scale > 0)
-                || !(view.getParent() instanceof View parent)) return original;
+    static int customOffset() {
+        return preferences().getInt(OFFSET, 0);
+    }
+
+    public static void scaleMode(int mode) {
+        if (mode != 0) stop();
+    }
+
+    public static void stop() {
+        FullscreenCutouts.stop();
+    }
+
+    public static float adjust(View view, Rect bounds, float ar, float space, float original) {
+        if (original != 0 || !preferences().getBoolean(ENABLE, true) || !(ar > 0) || !(view.getWidth() > 0)
+                || !(view.getParent() instanceof View parent)) {
+            stop();
+            return original;
+        }
         View root = view.getRootView();
-        Display display = view.getDisplay();
-        if (display == null) return original;
         int w = root.getWidth(), h = root.getHeight();
         parent.getLocationInWindow(location);
         float cx = location[0] + view.getLeft() - parent.getScrollX() + view.getWidth() / 2f;
         float cy = location[1] + view.getTop() - parent.getScrollY() + view.getHeight() / 2f;
         float bw = view.getWidth(), bh = view.getHeight();
         if (bounds != null) {
-            cx += (bounds.exactCenterX() - bw / 2) * scale;
-            cy += (bounds.exactCenterY() - bh / 2) * scale;
+            cx += (bounds.exactCenterX() - bw / 2);
+            cy += (bounds.exactCenterY() - bh / 2);
             bw = bounds.width();
             bh = bounds.height();
         }
-        float dx = Math.min(bw, bh * ar) * scale / 2;
-        float dy = Math.min(bh, bw / ar) * scale / 2;
-        float top = cy - dy, bottom = cy + dy;
-        float space = Math.min(top, h - bottom);
-        if (space <= 0 || dx <= 0 || dy <= 0) return original;
-        int angle = display.getRotation();
-        var holes = cutouts.get(root, display, angle);
-        if (!holes.isEmpty()) return CutoutAlignment.offset(cx-dx, top, cx+dx, bottom, space, holes);
-        int pixels = preferences().getInt(OFFSET, 0);
-        if (pixels == 0 && CutoutAlignment.hasFoldCamera(Build.MANUFACTURER, Build.MODEL,
-                display.getDisplayId(), w, h, angle)) {
-            return CutoutAlignment.foldOffset(angle, cx-dx, top, cx+dx, bottom, space);
-        }
-        return CutoutAlignment.fallback(pixels, angle, w, h, top, bottom, space);
+        // Use the unzoomed picture for camera detection, then respect the player's actual room.
+        var video = CutoutAlignment.unzoomed(cx, cy, bw, bh, ar, view.getWidth());
+        float target = FullscreenCutouts.getOffset(view, video, w, h);
+        return Math.max(-space, Math.min(space, target));
     }
 }

@@ -1,8 +1,8 @@
 Manifest-Version: 1.0
 Name: Fold Alignment Add-on
 Description: Independent fullscreen camera alignment for YouTube
-Version: 1.0.0
-Timestamp: 1798335080146
+Version: 1.0.1
+Timestamp: 1798385833360
 Author: JiggsNephron
 License: GPL-3.0 with additional GPL section 7 requirements
 Patcher-Version: 2.9.0
